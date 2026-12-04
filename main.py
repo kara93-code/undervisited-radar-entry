@@ -86,11 +86,10 @@ def projected_total(game):
         return float(game.get("visits") or 0)
     rate = daily_slope(days)
     rate = max(SLOPE_MIN, min(SLOPE_MAX, rate))
-    growth = 0.0
-    level = base
-    for _ in range(HORIZON_DAYS):
-        level *= 1.0 + rate
-        growth += level
+    if rate == 0.0:
+        growth = base * HORIZON_DAYS
+    else:
+        growth = base * (1.0 + rate) * ((1.0 + rate) ** HORIZON_DAYS - 1.0) / rate
     visits = float(game.get("visits") or 0)
     fav_share = (game.get("favorites") or 0) / max(1.0, visits)
     fav_term = min(1.0, fav_share / FAVORITE_REF) - 0.5
