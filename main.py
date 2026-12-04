@@ -36,8 +36,8 @@ import math
 import os
 import sys
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 ELIGIBLE_MAX = 25000
 BREAKOUT_TARGET = 100000
 HORIZON_DAYS = 30
